@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site_name }} — Dashboard</title>
+<style>
+body{margin:0;background:#0d0b14;color:#fff;font-family:sans-serif}
+header{display:flex;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #ffc83d33;background:#100c16}
+.btn{padding:8px 12px;border:1px solid #ff5a5f66;color:#ff7a7e;text-decoration:none;border-radius:8px;font-size:12px}
+main{padding:20px;max-width:600px;margin:auto}
+.card{background:#17101d;border:1px solid #3a2a38;padding:15px;border-radius:12px;margin-bottom:15px}
+.running{border-left:4px solid #ffc83d}.stopped{border-left:4px solid #ff5a5f}
+.title{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:10px}
+.badge{padding:2px 8px;border-radius:10px;font-size:10px;border:1px solid #ffc83d;color:#ffc83d}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions form,.actions a{display:inline-block}
+button,a.action{background:#1b1420;border:1px solid #4a3a40;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;text-decoration:none;cursor:pointer}
+</style></head>
+<body>
+<header><b style="color:#ffd666">{{ site_name }}</b><a href="/logout" class="btn">LOGOUT</a></header>
+<main>
+    <h2>Projects ({{ running }}/{{ total }})</h2>
+    {% for name, cfg in servers.items() %}
+    <div class="card {{ cfg.status }}">
+        <div class="title"><span>{{ name.upper() }}</span><span class="badge">{{ cfg.status.upper() }}</span></div>
+        <div style="font-size:12px;color:#9ca3af">⚡ {{ cfg.runtime }} • {{ cfg.main_file or 'main.py' }}</div>
+        <div class="actions">
+            {% if cfg.status == 'running' %}
+            <form action="/server/{{ name }}/stop" method="POST"><button>Stop</button></form>
+            {% else %}
+            <form action="/server/{{ name }}/start" method="POST"><button>Start</button></form>
+            {% endif %}
+            <a href="/server/{{ name }}" class="action">Console</a>
+            <form action="/server/delete/{{ name }}" method="POST" onsubmit="return confirm('Delete?')"><button style="color:#ff5a5f">Del</button></form>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <form action="/server/create" method="POST" style="margin-top:20px">
+        <input type="text" name="name" placeholder="New project name" required style="padding:10px;border-radius:6px;border:1px solid #4a3a40;background:#1b1420;color:#fff">
+        <select name="runtime" style="padding:10px;border-radius:6px;border:1px solid #4a3a40;background:#1b1420;color:#fff">
+            <option value="python">Python</option><option value="node">Node.js</option>
+        </select>
+        <button type="submit" style="padding:10px 20px;background:#ffc83d;border:none;border-radius:6px;cursor:pointer">CREATE</button>
+    </form>
+</main>
+</body></html>
