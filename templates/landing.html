@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site_name }}</title>
+<style>
+body{margin:0;min-height:100vh;background:#0d0b14;color:#fff;font-family:sans-serif;display:grid;place-items:center;padding:20px}
+.card{border:1px solid #5a3a3a;border-radius:20px;background:#17101d;padding:30px;text-align:center;max-width:400px;width:100%;box-shadow:0 0 40px #ffc83d11}
+h1{background:linear-gradient(90deg,#ff7a7e,#ffd666);-webkit-background-clip:text;color:transparent;margin-bottom:10px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.stat{border:1px solid #ffffff14;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:24px;color:#ffc83d}
+.auth{display:block;text-align:center;text-decoration:none;background:linear-gradient(110deg,#ff5a5f,#ffc83d);color:#1a0f00;font-weight:bold;padding:15px;border-radius:10px;margin-top:20px}
+</style></head>
+<body>
+<main class="card">
+    <h1>{{ site_name }}</h1>
+    <p style="color:#9c8797;font-size:12px">PERSONAL SERVER CONTROL</p>
+    <div class="stat-row">
+      <div class="stat"><b>{{ total_users }}</b><span>USERS</span></div>
+      <div class="stat"><b>{{ total_servers }}</b><span>PROJECTS</span></div>
+    </div>
+    <a class="auth" href="/login">START →</a>
+</main>
+</body></html>
